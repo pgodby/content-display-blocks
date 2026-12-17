@@ -1,0 +1,26 @@
+[
+    {
+        "image1": "icon1.png",
+        "heading1": "My Heading 1",
+        "subheading1": "My Subheading 1",
+        "body1": "body1.md"
+    },
+    {
+        "image2": "icon2.png",
+        "heading2": "My Heading 2",
+        "subheading2": "My Subheading 2",
+        "body2": "body2.md"
+    },
+    {
+        "image3": "icon3.png",
+        "heading3": "My Heading 3",
+        "subheading3": "My Subheading 3",
+        "body3": "body3.md"
+    },
+    {
+        "image4": "icon4.png",
+        "heading4": "My Heading 4",
+        "subheading4": "My Subheading 4",
+        "body4": "body4.md"
+    }
+]

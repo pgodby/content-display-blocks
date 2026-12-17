@@ -1,0 +1,177 @@
+
+/*****[ COLORS ]*****/
+
+   /* Use the following colors as variables in other CSS rules.
+        Example 1: .my_css_rule { color: var(--my_variable_name); }
+        Example 2: .heading { color: var(--cisco_blue_midnight); }
+   */
+
+   :root {
+        /* Cisco primary palette */
+        --cisco_white: #FFFFFF;
+        --cisco_blue: #02C8FF;
+        --cisco_blue_medium: #0A60FF;
+        --cisco_blue_midnight: #07182D;
+   }
+
+/*****[ VIEWPORT ]*****/
+
+   /* Rise 360 content widths: Large = 920px, Medium = 760px, Small = 520px */
+    #root {
+        background-color: #FFFFFF;
+        width: 760px;
+        height: 550px;
+        border: 1px solid #BFBFBF;
+        border-radius: 15px;
+        box-shadow: -5px 5px 10px rgba(0, 0, 0, 0.3);
+        margin: 20px auto 20px auto;        /* top right bottom left */
+        padding: 25px 25px 25px 25px;       /* top right bottom left */
+        box-sizing: border-box;
+        position: relative;
+    }
+
+/*****[ TEXT ]*****/
+
+    /* column headings text */
+    .heading {
+        color: var(--cisco_blue_midnight);
+        font-family: 'Arial', sans-serif;
+        font-size: 24px;
+        font-weight: bold;
+        text-align: center;
+        margin: 5px 0px 5px 0px;            /* top right bottom left */
+    }
+
+    /* column subheadings text */
+    .subheading {
+        color: var(--cisco_blue);
+        font-family: 'Arial', sans-serif;
+        font-size: 20px;
+        text-align: center;
+        margin: 5px 0px 5px 15px;            /* top right bottom left */
+    }
+
+    /* column body text */
+    .body {
+        font-family: 'Arial', sans-serif;
+        font-size: 17px;
+        text-align: left;
+    }
+
+    /* footer text */
+    #footer {
+        font-family: 'Arial', sans-serif;
+        font-size: 14px;
+        color: #BFBFBF;
+        text-align: center;
+        margin: 5px 0px 5px 0px;            /* top right bottom left */
+    }
+
+/*****[ IMAGES ]*****/
+
+img {
+    max-width: 50%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    margin: 5px 0px 10px 0px;            /* top right bottom left */
+}
+
+/*****[ AI GENERATED STYLES ]*****/
+
+    .card-pager {
+        display: grid;
+        grid-template-rows: minmax(0, 1fr) auto;
+        gap: 18px;
+        height: 100%;
+    }
+
+    .card {
+        min-width: 0;
+        max-height: 100%;
+        overflow-y: auto;
+        text-align: left;
+        grid-row: 1;
+        grid-column: 1;
+        align-self: center;
+        margin: 0px 24px 0px 24px;            /* top right bottom left */
+    }
+
+    .card-navigation {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        font-family: 'Arial', sans-serif;
+        color: var(--cisco_blue_midnight);
+    }
+
+    .card img {
+        width: 100%;
+        height: 200px;
+        aspect-ratio: 16 / 9;
+        object-fit: contain;
+        margin: 0px auto 18px auto;            /* top right bottom left */
+    }
+
+    .nav-button {
+        width: 52px;
+        height: 52px;
+        border: 2px solid var(--cisco_blue);
+        border-radius: 50%;
+        background: #FFFFFF;
+        color: var(--cisco_blue);
+        cursor: pointer;
+        font-size: 38px;
+        line-height: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0px 0px 4px 0px;            /* top right bottom left */
+    }
+
+    .nav-button:not(:disabled):hover,
+    .nav-button:not(:disabled):focus {
+        background: var(--cisco_blue);
+        border-color: var(--cisco_blue);
+        color: #FFFFFF;
+        outline: none;
+    }
+
+    .nav-button:disabled {
+        opacity: 0.4;
+        cursor: default;
+    }
+
+    @media (max-width: 960px) {
+        #root {
+            width: calc(100% - 40px);
+        }
+    }
+
+    @media (max-width: 560px) {
+        #root {
+            padding: 18px 18px 18px 18px;       /* top right bottom left */
+        }
+
+        .card-navigation {
+            gap: 10px;
+        }
+
+        .nav-button {
+            width: 42px;
+            height: 42px;
+            font-size: 30px;
+        }
+    }
+
+    .columns {
+        display: flex;
+        gap: 24px;
+    }
+
+    .column {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }

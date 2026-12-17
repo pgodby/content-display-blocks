@@ -1,0 +1,131 @@
+<link rel="stylesheet" href="styles.css" type="text/css">
+
+<div id="root">
+    <div class="pager" data-pager>
+        <button class="pager-button" type="button" id="pager-prev" aria-label="Previous exchange">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <div class="pager-count" id="pager-count" aria-live="polite">1 of 10</div>
+        <button class="pager-button" type="button" id="pager-next" aria-label="Next exchange">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+    </div>
+
+    <div class="fragments">
+        <section class="fragment is-active" id="fragment-1" data-fragment>
+            <div class="row">
+                <div class="content">
+                    <div id="heading1" class="heading">Heading 1</div>
+                    <div id="subheading1" class="subheading">Subheading 1</div>
+                </div>
+            </div>
+            <div class="row row--body">
+                <img id="image1" class="body-image" src="icon1.png" />
+                <div id="body1" class="body">Body 1</div>
+            </div>
+        </section>
+        <section class="fragment" id="fragment-2" data-fragment hidden>
+            <div class="row">
+                <div class="content">
+                    <div id="heading2" class="heading">Heading 2</div>
+                    <div id="subheading2" class="subheading">Subheading 2</div>
+                </div>
+            </div>
+            <div class="row row--body">
+                <img id="image2" class="body-image" src="icon2.png" />
+                <div id="body2" class="body">Body 2</div>
+            </div>
+        </section>
+        <section class="fragment" id="fragment-3" data-fragment hidden>
+            <div class="row">
+                <div class="content">
+                    <div id="heading3" class="heading">Heading 3</div>
+                    <div id="subheading3" class="subheading">Subheading 3</div>
+                </div>
+            </div>
+            <div class="row row--body">
+                <img id="image3" class="body-image" src="icon3.png" />
+                <div id="body3" class="body">Body 3</div>
+            </div>
+        </section>
+    </div>
+</div>
+<div id="footer">Content display block created by CX Enablement using Visual Studio Code and GitHub Copilot.</div>
+
+
+
+<!-- ======================================
+   DO NOT MODIFY ANYTHING BELOW THIS LINE
+====================================== -->
+
+<link rel="stylesheet" href="styles.css" type="text/css">
+<script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"></script>
+<script>
+    // run the build function after the DOM content has fully loaded
+    document.addEventListener("DOMContentLoaded", build);
+
+    // populate the template with content from the configuration file
+    async function build() {
+        // GET the configuration file
+        const content = await fetch("./content.json").then(response => response.json());
+
+        // iterate over each node in the content array
+        for (const node in content) {
+            // for each key-value pair in the content node
+            for (const [key, value] of Object.entries(content[node])) {
+                // find the HTML element with the matching key
+                const element = document.getElementById(key);
+                // if the element exists, update its inner HTML with the value
+                if (element) {
+                    // if the value ends with .html or .md, fetch and display the file content
+                    if (value.endsWith(".html") || value.endsWith(".md")) {
+                        try {
+                            const data = await fetch(value).then(response => response.text());
+                            element.innerHTML = (typeof marked !== "undefined" && value.endsWith(".md") ? marked.parse(data) : data);
+                        } catch (error) { console.error(error); }
+                    }
+                    else if (element.tagName === "IMG") {
+                        element.src = value;
+                    } else {
+                        element.innerHTML = value;
+                    }
+                } else {
+                    console.warn(`Element with ID '${key}' not found.`);
+                }
+            }
+        }
+    }
+
+    const fragments = Array.from(document.querySelectorAll("[data-fragment]"));
+    const prevButton = document.getElementById("pager-prev");
+    const nextButton = document.getElementById("pager-next");
+    const counter = document.getElementById("pager-count");
+    let currentIndex = 0;
+
+    function showFragment(index) {
+        fragments.forEach((fragment, i) => {
+            const isActive = i === index;
+            fragment.hidden = !isActive;
+            fragment.classList.toggle("is-active", isActive);
+        });
+        counter.textContent = `${index + 1} of ${fragments.length}`;
+        prevButton.disabled = index === 0;
+        nextButton.disabled = index === fragments.length - 1;
+    }
+
+    prevButton.addEventListener("click", () => {
+        if (currentIndex > 0) {
+            currentIndex -= 1;
+            showFragment(currentIndex);
+        }
+    });
+
+    nextButton.addEventListener("click", () => {
+        if (currentIndex < fragments.length - 1) {
+            currentIndex += 1;
+            showFragment(currentIndex);
+        }
+    });
+
+    showFragment(currentIndex);
+</script>

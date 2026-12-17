@@ -1,0 +1,51 @@
+
+<div id="card">
+    <div id="canvas">
+        <article class="body" id="body1">Body 1</article>
+    </div>
+</div>
+<div id="footer">Content display block created by CX Enablement using Visual Studio Code and GitHub Copilot.</div>
+
+
+
+<!-- ======================================
+   DO NOT MODIFY ANYTHING BELOW THIS LINE
+====================================== -->
+
+<link rel="stylesheet" href="styles.css" type="text/css">
+<script>
+    // run the build function after the DOM content has fully loaded
+    document.addEventListener("DOMContentLoaded", build);
+
+    // populate the template with content from the configuration file
+    async function build() {
+        // GET the configuration file
+        const content = await fetch("./content.json").then(response => response.json());
+
+        // iterate over each node in the content array
+        for (const node in content) {
+            // for each key-value pair in the content node
+            for (const [key, value] of Object.entries(content[node])) {
+                // find the HTML element with the matching key
+                const element = document.getElementById(key);
+                // if the element exists, update its inner HTML with the value
+                if (element) {
+                    // if the value ends with .html or .md, fetch and display the file content
+                    if (value.endsWith(".html")) {
+                        try {
+                            const data = await fetch(value).then(response => response.text());
+                            element.innerHTML = data;
+                        } catch (error) { console.error(error); }
+                    }
+                    else if (element.tagName === "IMG") {
+                        element.src = value;
+                    } else {
+                        element.innerHTML = value;
+                    }
+                } else {
+                    console.warn(`Element with ID '${key}' not found.`);
+                }
+            }
+        }
+    }
+</script>

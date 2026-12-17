@@ -1,0 +1,124 @@
+
+<div id="root">
+    <div class="card-pager" aria-live="polite">
+        <article class="card" id="card1">
+            <img id="cardImage" src="icon1.png" alt="Placeholder image" />
+            <h2 class="heading" id="heading1">Text</h2>
+            <p class="subheading" id="subheading1">Text</p>
+            <br/><br/>
+            <p class="body" id="body1">Text</p>
+        </article>
+        <article class="card" id="card2">
+            <img id="cardImage" src="icon2.png" alt="Placeholder image" />
+            <h2 class="heading" id="heading2">Text</h2>
+            <p class="subheading" id="subheading2">Text</p>
+            <br/><br/>
+            <p class="body" id="body2">Text</p>
+        </article>
+        <article class="card" id="card3">
+            <img id="cardImage" src="icon3.png" alt="Placeholder image" />
+            <h2 class="heading" id="heading3">Text</h2>
+            <p class="subheading" id="subheading3">Text</p>
+            <br/><br/>
+            <p class="body" id="body3">Text</p>
+        </article>
+
+        <div class="card-navigation">
+            <button class="nav-button" id="previousCard" type="button" aria-label="Previous card">
+                &#8249;
+            </button>
+            <span id="cardPage"></span>
+            <button class="nav-button" id="nextCard" type="button" aria-label="Next card">
+                &#8250;
+            </button>
+        </div>
+    </div>
+</div>
+<div id="footer">Content display block created by CX Enablement using Visual Studio Code and GitHub Copilot.</div>
+
+
+
+<!-- ======================================
+   DO NOT MODIFY ANYTHING BELOW THIS LINE
+====================================== -->
+
+<link rel="stylesheet" href="styles.css" type="text/css">
+<script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"></script>
+<script>
+    // run the build function after the DOM content has fully loaded
+    document.addEventListener("DOMContentLoaded", build);
+
+    // populate the template with content from the configuration file
+    async function build() {
+        // GET the configuration file
+        const content = await fetch("./content.json").then(response => response.json());
+
+        // iterate over each node in the content array
+        for (const node in content) {
+            // for each key-value pair in the content node
+            for (const [key, value] of Object.entries(content[node])) {
+                // find the HTML element with the matching key
+                const element = document.getElementById(key);
+                // if the element exists, update its inner HTML with the value
+                if (element) {
+                    // if the value ends with .html or .md, fetch and display the file content
+                    if (value.endsWith(".html") || value.endsWith(".md")) {
+                        try {
+                            const data = await fetch(value).then(response => response.text());
+                            element.innerHTML = (typeof marked !== "undefined" && value.endsWith(".md") ? marked.parse(data) : data);
+                        } catch (error) { console.error(error); }
+                    }
+                    else if (element.tagName === "IMG") {
+                        element.src = value;
+                    } else {
+                        element.innerHTML = value;
+                    }
+                } else {
+                    console.warn(`Element with ID '${key}' not found.`);
+                }
+            }
+        }
+    }
+</script>
+
+<script>
+    const cards = document.querySelectorAll(".card");
+    const previousCardButton = document.getElementById("previousCard");
+    const nextCardButton = document.getElementById("nextCard");
+    const cardPage = document.getElementById("cardPage");
+
+    let currentIndex = 0;
+    showCard(currentIndex);
+
+    function showCard(index) {
+        cards.forEach((card, i) => {
+            card.style.display = i === index ? "block" : "none";
+        });
+        currentIndex = index;
+        animateCard(cards[currentIndex]);
+        cardPage.textContent = `${currentIndex + 1} of ${cards.length}`;
+        previousCardButton.disabled = currentIndex === 0;
+        nextCardButton.disabled = currentIndex === cards.length - 1;
+    }
+
+    function animateCard(card) {
+        let isVisible = true;
+        card.animate(
+            [ { opacity: isVisible ? 0 : 1 }, { opacity: isVisible ? 1 : 0 } ],
+            { duration: 800, easing: 'ease-in-out', fill: 'forwards' }
+        );
+        isVisible = !isVisible;
+    }
+
+    previousCardButton.addEventListener("click", function () {
+        if (currentIndex > 0) {
+            showCard(currentIndex - 1);
+        }
+    });
+
+    nextCardButton.addEventListener("click", function () {
+        if (currentIndex < cards.length - 1) {
+            showCard(currentIndex + 1);
+        }
+    });
+</script>

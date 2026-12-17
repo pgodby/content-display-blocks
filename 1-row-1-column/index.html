@@ -1,0 +1,57 @@
+
+<div id="root">
+    <div class="columns">
+        <article class="column">
+            <div><img id="image1" src="icon1.png" /></div>
+            <div id="heading1" class="heading">Heading 1</div>
+            <div id="subheading1" class="subheading">Subheading 1</div>
+            <div id="body1" class="body">Body 1</div>
+        </article>
+    </div>
+</div>
+<div id="footer">Content display block created by CX Enablement using Visual Studio Code and GitHub Copilot.</div>
+
+
+
+<!-- ======================================
+   DO NOT MODIFY ANYTHING BELOW THIS LINE
+====================================== -->
+
+<link rel="stylesheet" href="styles.css" type="text/css">
+<script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"></script>
+<script>
+    // run the build function after the DOM content has fully loaded
+    document.addEventListener("DOMContentLoaded", build);
+
+    // populate the template with content from the configuration file
+    async function build() {
+        // GET the configuration file
+        const content = await fetch("./content.json").then(response => response.json());
+
+        // iterate over each node in the content array
+        for (const node in content) {
+            // for each key-value pair in the content node
+            for (const [key, value] of Object.entries(content[node])) {
+                // find the HTML element with the matching key
+                const element = document.getElementById(key);
+                // if the element exists, update its inner HTML with the value
+                if (element) {
+                    // if the value ends with .html or .md, fetch and display the file content
+                    if (value.endsWith(".html") || value.endsWith(".md")) {
+                        try {
+                            const data = await fetch(value).then(response => response.text());
+                            element.innerHTML = (typeof marked !== "undefined" && value.endsWith(".md") ? marked.parse(data) : data);
+                        } catch (error) { console.error(error); }
+                    }
+                    else if (element.tagName === "IMG") {
+                        element.src = value;
+                    } else {
+                        element.innerHTML = value;
+                    }
+                } else {
+                    console.warn(`Element with ID '${key}' not found.`);
+                }
+            }
+        }
+    }
+</script>

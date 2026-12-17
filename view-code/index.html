@@ -1,0 +1,67 @@
+<!-- 
+    Configuration: edit content.json to specify snippet files and their languages.
+        Supported languages: html, css, java, javascript, python, jsx, typescript
+        Additional support: bash, xml, csv, json, markdown, regex, splunk-spl, yaml
+-->
+
+<div id="card">
+    <div id="canvas">
+        <article><div id="code1"></div></article>
+    </div>
+</div>
+<div id="footer">Content display block created by CX Enablement using Visual Studio Code and GitHub Copilot.</div>
+
+
+
+<!-- ======================================
+   DO NOT MODIFY ANYTHING BELOW THIS LINE
+====================================== -->
+
+<link rel="stylesheet" href="styles.css" type="text/css">
+<link rel="stylesheet" href="prism.css" />
+<script src="prism.js"></script>
+
+<script>
+    // run the build function after the DOM content has fully loaded
+    document.addEventListener("DOMContentLoaded", build);
+
+    // populate the template with content from the configuration file
+    async function build() {
+        // GET the configuration file
+        const content = await fetch("./content.json").then(response => response.json());
+
+        // iterate over each node in the content array
+        for (const node in content) {
+            // for each key-value pair in the content node
+            for (const [key, value] of Object.entries(content[node])) {
+                // find the HTML element with the matching key
+                const element = document.getElementById(key);
+                // if the element exists, update its inner HTML with the value
+                if (element) {
+                    try {
+                        // fetch the snippet file
+                        const data = await fetch(value).then(response => response.text());
+
+                        // create a pre element for the code snippet, add Prism's line-numbers class
+                        const pre = document.createElement("pre");
+                        pre.classList.add("line-numbers");
+
+                        // create a code element with the configured language class and snippet text
+                        const code = document.createElement("code");
+                        code.classList.add(`language-${content[node].language}`);
+                        code.textContent = data;
+
+                        // append to the DOM
+                        pre.appendChild(code);
+                        element.appendChild(pre);
+
+                        // activate Prism syntax highlighting
+                        Prism.highlightElement(code);
+                    } catch (error) { console.error(error); }
+                } else {
+                    console.warn(`Element with ID '${key}' not found.`);
+                }
+            }
+        }
+    }
+</script>

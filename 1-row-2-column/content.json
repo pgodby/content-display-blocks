@@ -1,0 +1,14 @@
+[
+    {
+        "image1": "icon1.png",
+        "heading1": "My Heading 1",
+        "subheading1": "My Subheading 1",
+        "body1": "body1.md"
+    },
+    {
+        "image2": "icon2.png",
+        "heading2": "My Heading 2",
+        "subheading2": "My Subheading 2",
+        "body2": "body2.md"
+    }
+]

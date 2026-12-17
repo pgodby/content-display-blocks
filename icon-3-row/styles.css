@@ -1,0 +1,90 @@
+
+/*****[ COLORS ]*****/
+
+   /* Use the following colors as variables in other CSS rules.
+        Example 1: .my_css_rule { color: var(--my_variable_name); }
+        Example 2: .heading { color: var(--cisco_blue_midnight); }
+   */
+
+   :root {
+        /* Cisco primary palette */
+        --cisco_white: #FFFFFF;
+        --cisco_blue: #02C8FF;
+        --cisco_blue_medium: #0A60FF;
+        --cisco_blue_midnight: #07182D;
+   }
+
+/*****[ VIEWPORTS ]*****/
+
+   /* Rise 360 content widths: Large = 920px, Medium = 760px, Small = 520px */
+    #card {
+        background-color: #FFFFFF;
+        width: 760px;
+        border: 1px solid #BFBFBF;
+        border-radius: 15px;
+        box-shadow: -5px 5px 10px rgba(0, 0, 0, 0.3);
+        margin: 25px auto 25px auto;        /* top right bottom left */
+        padding: 25px 25px 25px 25px;       /* top right bottom left */
+    }
+
+    #canvas {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        width: 100%;
+    }
+
+    .row {
+        display: grid;
+        grid-template-columns: 215px 1fr;   /* icon-col matches the icon's original 215px width */
+        column-gap: 30px;
+        align-items: center;
+    }
+
+    .icon-col {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+/*****[ TEXT ]*****/
+
+    .heading {
+        color: var(--cisco_blue_midnight);
+        font-family: 'Arial', sans-serif;
+        font-size: 24px;
+        font-weight: bold;
+        text-align: left;
+        margin: 5px 0px 5px 0px;            /* top right bottom left */
+    }
+
+    .subheading {
+        color: var(--cisco_blue);
+        font-family: 'Arial', sans-serif;
+        font-size: 20px;
+        text-align: left;
+        margin: 5px 0px 5px 0px;            /* top right bottom left */
+    }
+
+    .body {
+        font-family: 'Arial', sans-serif;
+        font-size: 17px;
+        text-align: left;
+    }
+
+    #footer {
+        font-family: 'Arial', sans-serif;
+        font-size: 14px;
+        color: #BFBFBF;
+        text-align: center;
+        margin: 5px 0px 5px 0px;            /* top right bottom left */
+    }
+
+/*****[ IMAGES ]*****/
+
+img {
+    width: 50%;                             /* render at half the icon's original 215px size */
+    height: auto;
+    border-radius: 15px;
+    margin: 10px auto 10px auto;            /* top right bottom left */
+}
